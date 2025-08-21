@@ -105,11 +105,6 @@ class G1BasicConfig(RobotConfig):
         RightWristRoll     = 14
         RightWristPitch    = 15
         RightWristYaw      = 16
-        
-        # linear
-        LinearX = 17
-        LinearY = 18
-        RotYaw  = 19
 
     # ---------------------------------------------------------------------------- #
     #                                   Dynamics                                   #
@@ -139,11 +134,6 @@ class G1BasicConfig(RobotConfig):
         vRightWristRoll     = 14
         vRightWristPitch    = 15
         vRightWristYaw      = 16
-        
-        # linear
-        vLinearX = 17
-        vLinearY = 18
-        vRotYaw  = 19
     
     ControlLimit = {
         Control.vWaistYaw          : 0.0,
@@ -162,19 +152,13 @@ class G1BasicConfig(RobotConfig):
         Control.vRightElbow        : 5.0,
         Control.vRightWristRoll    : 5.0,
         Control.vRightWristPitch   : 5.0,
-        Control.vRightWristYaw     : 5.0,
-        Control.vLinearX           : 1.0,
-        Control.vLinearY           : 1.0,
-        Control.vRotYaw            : 1.0
+        Control.vRightWristYaw     : 5.0
     }
 
     NormalControl = [
         Control.vWaistYaw,
         Control.vWaistRoll,
         Control.vWaistPitch,
-        Control.vLinearX,
-        Control.vLinearY,
-        Control.vRotYaw,
     ]
     
     WeakControl = [
@@ -262,10 +246,6 @@ class G1BasicConfig(RobotConfig):
         RightWristRoll     = 29
         RightWristPitch    = 30
         RightWristYaw      = 31
-        
-        LinearX=  0
-        LinearY=  1
-        RotYaw =  2
 
     class MujocoMotors(IntEnum):
 
@@ -288,10 +268,6 @@ class G1BasicConfig(RobotConfig):
         RightWristRoll     = 14
         RightWristPitch    = 15
         RightWristYaw      = 16
-
-        LinearX = 17
-        LinearY = 18
-        RotYaw  = 19
 
     # ---------------------------------------------------------------------------- #
     #                                   Mappings                                   #
@@ -317,11 +293,7 @@ class G1BasicConfig(RobotConfig):
         MujocoDoFs.RightElbow         : DoFs.RightElbow,
         MujocoDoFs.RightWristRoll     : DoFs.RightWristRoll,
         MujocoDoFs.RightWristPitch    : DoFs.RightWristPitch,
-        MujocoDoFs.RightWristYaw      : DoFs.RightWristYaw,
-
-        MujocoDoFs.LinearX: DoFs.LinearX,
-        MujocoDoFs.LinearY: DoFs.LinearY,
-        MujocoDoFs.RotYaw : DoFs.RotYaw
+        MujocoDoFs.RightWristYaw      : DoFs.RightWristYaw
     }
 
     # Mapping from DoFs to Mujoco DoFs
@@ -344,11 +316,7 @@ class G1BasicConfig(RobotConfig):
         DoFs.RightElbow        : MujocoDoFs.RightElbow,
         DoFs.RightWristRoll    : MujocoDoFs.RightWristRoll,
         DoFs.RightWristPitch   : MujocoDoFs.RightWristPitch,
-        DoFs.RightWristYaw     : MujocoDoFs.RightWristYaw,
-
-        DoFs.LinearX: MujocoDoFs.LinearX,
-        DoFs.LinearY: MujocoDoFs.LinearY,
-        DoFs.RotYaw : MujocoDoFs.RotYaw
+        DoFs.RightWristYaw     : MujocoDoFs.RightWristYaw
     }
 
     # Mapping from Mujoco Motors to Control
@@ -371,11 +339,7 @@ class G1BasicConfig(RobotConfig):
         MujocoMotors.RightElbow         : Control.vRightElbow,
         MujocoMotors.RightWristRoll     : Control.vRightWristRoll,
         MujocoMotors.RightWristPitch    : Control.vRightWristPitch,
-        MujocoMotors.RightWristYaw      : Control.vRightWristYaw,
-
-        MujocoMotors.LinearX: Control.vLinearX,
-        MujocoMotors.LinearY: Control.vLinearY,
-        MujocoMotors.RotYaw : Control.vRotYaw
+        MujocoMotors.RightWristYaw      : Control.vRightWristYaw
     }
 
     # Mapping from real motors to Control

@@ -14,8 +14,9 @@ class G1TeleopPIDPolicy(BasePolicy):
         self.recorder = DataRecorder()  # Initialize the recorder
         self.processor = DataProcessor()  # Initialize the data processor
         
-        # Load BC model
-        self.bc_model = load_bc_model()
+        # Load BC model (temporarily disabled due to dimension changes for 17 joints)
+        # TODO: Retrain BC model for 17 joints or create new model with correct dimensions
+        self.bc_model = None  # load_bc_model()
     
     def tracking_pos_with_vel(self, 
                               desired_dof_pos,
@@ -37,11 +38,11 @@ class G1TeleopPIDPolicy(BasePolicy):
         desired_dof_pos, _ = self.robot_kinematics.inverse_kinematics([goal_teleop["left"], goal_teleop["right"]])
         dof_control = self.tracking_pos_with_vel(desired_dof_pos, dof_pos_cmd, dof_vel_cmd)
         
-        # Process the current state into a feature vector for BC
-        feature_vector = self.processor.process_data(agent_feedback, task_info)
+        # Process the current state into a feature vector for BC (disabled)
+        # feature_vector = self.processor.process_data(agent_feedback, task_info)
         
-        # Get BC model output
-        bc_control = get_bc_action(self.bc_model, feature_vector)
+        # Get BC model output (temporarily disabled due to dimension mismatch)
+        # bc_control = get_bc_action(self.bc_model, feature_vector)
         info = {}
         
         #self.recorder.record_data_point(agent_feedback, task_info, dof_control)
@@ -50,7 +51,10 @@ class G1TeleopPIDPolicy(BasePolicy):
         ###### EXAMPLE OPERATION DETAILS ######################
         '''
         To run with the PID policy, use: dof_control
-        To run with the BC policy, use:  bc_control
+        To run with the BC policy, use:  bc_control (currently disabled)
         '''
 
-        return bc_control, info
+        # Only use upper body joints (0:17), remove movement joints
+        dof_control = dof_control[0:17]
+
+        return dof_control, info

@@ -81,7 +81,7 @@ class DataProcessor:
             task_info: Dictionary containing task-related information like goals and obstacles
             
         Returns:
-            torch.Tensor: Normalized feature vector of size [55]
+            torch.Tensor: Normalized feature vector of size [49]
         """
         # Extract robot state
         dof_pos = np.array(agent_feedback["dof_pos_cmd"], dtype=np.float32)
@@ -122,9 +122,9 @@ class DataProcessor:
             norm_left_goal_rel,         # 3 elements
             norm_right_goal_rel,        # 3 elements
             norm_obstacles_rel,         # K_OBSTACLES * 3 elements (9 for K=3)
-            norm_dof_pos,               # 20 elements (number of DoFs)
-            norm_dof_vel                # 20 elements (number of DoFs)
+            norm_dof_pos,               # 17 elements (number of DoFs - reduced from 20)
+            norm_dof_vel                # 17 elements (number of DoFs - reduced from 20)
         ], axis=0)
         
-        # Convert to PyTorch tensor - shape should be [55]
+        # Convert to PyTorch tensor - shape should be [49] (was 55 for 20 joints)
         return torch.tensor(feature_vector_x, dtype=torch.float32) 

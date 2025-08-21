@@ -4,7 +4,7 @@ import torch.nn as nn
 
 # Define the same model architecture as in training
 class BCNet(nn.Module):
-    def __init__(self, input_size=55, hidden_size_1=256, hidden_size_2=128, output_size=20):
+    def __init__(self, input_size=49, hidden_size_1=256, hidden_size_2=128, output_size=17):
         super(BCNet, self).__init__()
         self.fc1 = nn.Linear(input_size, hidden_size_1)
         self.relu1 = nn.ReLU()
@@ -66,7 +66,7 @@ def get_bc_action(model, feature_vector, scaling_factor=2.0):
     
     Args:
         model: Loaded BC model
-        feature_vector: Processed feature vector (55-dim tensor)
+        feature_vector: Processed feature vector (49-dim tensor)
         scaling_factor: Value to scale the output by (default: 2.0 to match normalization)
         
     Returns:
